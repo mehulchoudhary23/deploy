@@ -1,0 +1,231 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #5c1626;
+}
+
+/* ---------- HERO SECTION ---------- */
+
+.hero {
+  min-height: 100vh;
+  background-color: #fff8f6;
+  background-image:
+    radial-gradient(circle at 30% 20%, #ffe3e9 0%, transparent 45%),
+    radial-gradient(circle at 75% 70%, #ffd6df 0%, transparent 50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.eyebrow {
+  color: rgba(122, 21, 48, 0.6);
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 40px;
+}
+
+.heart-icon {
+  font-size: 28px;
+  color: #ff2056;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 64px;
+  color: #7a1530;
+  line-height: 1.05;
+  margin-bottom: 28px;
+}
+
+.hero p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  line-height: 1.6;
+  color: rgba(122, 21, 48, 0.75);
+  max-width: 480px;
+  margin-bottom: 36px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #ff2056;
+  color: #fff5f6;
+  border: none;
+  border-radius: 999px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 16px 32px;
+  cursor: pointer;
+  box-shadow: 0 14px 30px -8px rgba(255, 32, 86, 0.55);
+  transition: transform 0.2s ease;
+}
+
+.btn:hover {
+  transform: scale(1.03);
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 28px;
+  font-size: 18px;
+  color: rgba(122, 21, 48, 0.4);
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+/* floating hearts, kept simple and few */
+.petal {
+  position: absolute;
+  color: #ff8fa3;
+  opacity: 0.4;
+  animation: drift 11s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+  50% { transform: translateY(-18px) translateX(8px) rotate(8deg); }
+}
+
+/* ---------- LETTER SECTION ---------- */
+
+.letter-section {
+  min-height: 100vh;
+  background-color: #fdf2f0;
+  background-image: radial-gradient(circle at 50% 0%, #ffe3e9 0%, transparent 55%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+}
+
+.letter-wrap {
+  width: 100%;
+  max-width: 580px;
+  text-align: center;
+}
+
+.seal {
+  width: 80px;
+  height: 80px;
+  background-color: #ff2056;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 10px 24px -6px rgba(255, 32, 86, 0.55);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.seal span {
+  font-size: 30px;
+  color: #fff5f6;
+}
+
+.seal.hidden {
+  opacity: 0;
+  transform: scale(0.85);
+  pointer-events: none;
+}
+
+.seal-hint {
+  margin-top: 14px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(122, 21, 48, 0.5);
+  font-weight: 500;
+}
+
+.letter-card {
+  margin-top: 28px;
+  background-color: #fffaf8;
+  border-radius: 2px;
+  padding: 50px 40px;
+  box-shadow: 0 30px 60px -20px rgba(122, 21, 48, 0.25);
+  text-align: left;
+  opacity: 0;
+  transform: translateY(16px);
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.letter-card.open {
+  opacity: 1;
+  transform: translateY(0);
+  max-height: none;
+}
+
+.letter-label {
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255, 32, 86, 0.7);
+  font-weight: 600;
+  margin-bottom: 32px;
+}
+
+.letter-card p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  line-height: 1.7;
+  color: #5c1626;
+  margin-bottom: 22px;
+}
+
+.letter-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #ff2056;
+  margin: 32px 0 16px;
+}
+
+.letter-divider .line {
+  width: 40px;
+  height: 1px;
+  background-color: rgba(255, 32, 86, 0.3);
+}
+
+.signature {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: rgba(122, 21, 48, 0.7);
+}
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 44px; }
+  .hero p { font-size: 18px; }
+  .letter-card { padding: 36px 24px; }
+  .letter-card p { font-size: 19px; }
+}
